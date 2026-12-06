@@ -55,7 +55,7 @@ function at(anim,ms){
   const k=anim.k; if(k.length===1) return k[0];
   const n=k.length, S=anim.loop?n:2*(n-1);
   const D=anim.d||900, hold=0.22;
-  const ph=(ms%(S*D))/D;
+  const ph=((Math.max(0,ms)%(S*D))+S*D)%(S*D)/D;
   const i=Math.floor(ph);
   let t=ph-i; t=Math.max(0,Math.min(1,(t-hold/2)/(1-hold))); t=ease(t);
   const idx=j=>anim.loop?j%n:(j<=n-1?j:2*(n-1)-j);
@@ -112,7 +112,7 @@ line.ln,line.lf,line.lt{stroke-linecap:round}
 /* Lejátszó: egy <svg> elemet animál */
 const players=new Set();
 function play(el,anim){ const o={el,anim,t0:performance.now()}; players.add(o); el.innerHTML=svg(anim,0); return ()=>players.delete(o); }
-function loop(now){ players.forEach(o=>{ if(!o.el.isConnected){players.delete(o);return;} o.el.innerHTML=svg(o.anim,now-o.t0); }); requestAnimationFrame(loop); }
+function loop(now){ requestAnimationFrame(loop); players.forEach(o=>{ try{ if(!o.el.isConnected){players.delete(o);return;} o.el.innerHTML=svg(o.anim,Math.max(0,now-o.t0)); }catch(e){} }); }
 requestAnimationFrame(loop);
 function still(anim,i){ const k=anim.k[Math.min(i==null?anim.k.length-1:i,anim.k.length-1)]; const s=solve(k,anim.v); return `<line x1="-200" y1="${G+3.5}" x2="400" y2="${G+3.5}" class="gr"/>`+propSvg(anim.pr)+bodySvg(s); }
 
