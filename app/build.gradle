@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'hu.edzes.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'hu.edzes.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        fix {
+            storeFile file('edzes.keystore')
+            storePassword 'edzes1234'
+            keyAlias 'edzes'
+            keyPassword 'edzes1234'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fix }
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
