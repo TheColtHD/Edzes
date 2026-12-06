@@ -10,7 +10,7 @@ const fs=o=>({hip:[100,67],sh:[100,23],h1:[113,70],h2:[87,70],f1:[107,G],f2:[93,
 const sq=o=>({hip:[80,96],sh:[104,60],h1:[146,62],h2:[144,62],f1:[104,G],f2:[100,G],eb:[0,1],...o});   // guggolás lent
 const pk=(sx,sy,o={})=>{const f=o.f||[38,G];const sh=[sx,sy];return {hip:ln(f,sh),sh,h1:[sx+2,G],h2:[sx+2,G],f1:f,f2:[f[0]-2,f[1]],eb:[-0.6,-1],...o};}; // deszka/fekvőtámasz
 const pkUp=o=>pk(130,82,o), pkDn=o=>pk(127,113,o);
-const sup=o=>({hip:[92,G-6],sh:[136,G-6],h1:[104,G-3],h2:[102,G-3],f1:[30,G-5],f2:[31,G-5],eb:[0,-1],kb:[0,-1],...o});  // hanyatt
+const sup=o=>({_b:1,hip:[92,G-6],sh:[136,G-6],h1:[86,G-4],h2:[84,G-4],f1:[30,G-5],f2:[31,G-5],eb:[0,-1],kb:[0,-1],...o});  // hanyatt
 const prn=o=>({hip:[92,G-6],sh:[136,G-6],h1:[180,G-5],h2:[178,G-5],f1:[30,G-5],f2:[31,G-5],eb:[0,1],kb:[0,1],...o});    // hason
 const quad=o=>({hip:[82,86],sh:[126,86],h1:[128,G],h2:[125,G],f1:[50,G],f2:[48,G],kb:[0,1],eb:[-1,0],...o});            // négykézláb
 const sit=o=>({hip:[90,G-7],sh:[94,G-51],h1:[100,G-6],h2:[98,G-6],f1:[152,G-5],f2:[150,G-5],eb:[-1,0.3],kb:[0,-1],...o}); // ülés
@@ -484,6 +484,7 @@ const LV={
 };
 const REST={easy:75,base:60,int:45};
 
+const BACK=["csipotolas","hajo-tartas"], FV=["oldalplank","oldalplank-csipoemeles","kagylo","oldalfekvo-labemeles","belso-comb-emeles"];
 window.EX=E.map(e=>{
   const [id,n,c,m,s,d,t,eq,x,tip,a]=e;
   const side=eq==="oldal"; const equip=side?"":eq;
@@ -491,6 +492,8 @@ window.EX=E.map(e=>{
   if(c==="Nyújtás") lv=t==="t"?LV.stretch:LV.r[1];
   else if(c==="Kardió"&&t==="t") lv=LV.cardio;
   else lv=LV[t][d];
+  if(a.k.some(k=>k._b)||BACK.includes(id)) a.back=true;
+  if(FV.includes(id)) a.fv=true;
   return {id,n,c,m,s,d,t,eq:equip,side,x,tip,a,lv,rest:c==="Nyújtás"?{easy:15,base:15,int:15}:REST};
 });
 window.MUSCLES={mell:"Mell",vall:"Váll",bicepsz:"Bicepsz",tricepsz:"Tricepsz",alkar:"Alkar",has:"Egyenes hasizom",ferde:"Ferde hasizom",
